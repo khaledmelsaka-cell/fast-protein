@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fast Protein · نظام الإدارة</title>
+<title>FAST PROTEIN · نظام الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,7 @@ body.locked header,body.locked main{visibility:hidden}
 </div></div>
 <header>
  <div class="top">
-  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M6 26C6 13 15 5 28 4c-1 13-9 22-22 22z" fill="#b5d334"/><path d="M6 26 20 12" stroke="#1d5b3a" stroke-width="2.2" stroke-linecap="round"/></svg><span id="rname">مطعم هيلثي</span></div>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M6 26C6 13 15 5 28 4c-1 13-9 22-22 22z" fill="#b5d334"/><path d="M6 26 20 12" stroke="#1d5b3a" stroke-width="2.2" stroke-linecap="round"/></svg><span id="rname">FAST PROTEIN</span></div>
   <span id="trial" class="tag" style="background:#b5d334;color:#123d26">نسخة تجريبية</span><div class="sync" id="sync">جارٍ التحميل…</div><button class="out" id="logout">خروج</button>
  </div>
  <nav id="nav">
@@ -246,8 +246,8 @@ body.locked header,body.locked main{visibility:hidden}
    </div>
    <div class="card">
     <h2>البيانات</h2>
-    <p class="mut" style="margin-top:0">جرّب النظام ببيانات تجريبية لمطعم هيلثي، أو امسح كل شيء وابدأ ببياناتك.</p>
-    <div class="acts"><button class="sec" id="demo">تحميل بيانات Fast Protein</button><button class="sec" id="wipe" style="color:var(--beet)">مسح كل البيانات</button></div>
+    <p class="mut" style="margin-top:0">جرّب النظام ببيانات FAST PROTEIN، أو امسح كل شيء وابدأ ببياناتك.</p>
+    <div class="acts"><button class="sec" id="demo">تحميل بيانات FAST PROTEIN</button><button class="sec" id="wipe" style="color:var(--beet)">مسح كل البيانات</button></div>
     <div id="wipe-confirm" hidden class="alert" style="margin-top:10px">متأكد؟ مش هينفع ترجع البيانات.<button class="del" id="wipe-yes">أيوه امسح</button></div>
     <details><summary>نسخة احتياطية (JSON)</summary>
      <textarea id="bk" style="margin-top:8px"></textarea>
@@ -270,7 +270,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return today(d)};
-const EMPTY=()=>({license:null,auth:null,lastSeen:'',preps:[],materials:[],invoices:[],recipes:[],sales:[],waste:[],orders:[],settings:{name:'مطعم هيلثي',wa:'',target:30,cur:'ج.م'}});
+const EMPTY=()=>({license:null,auth:null,lastSeen:'',preps:[],materials:[],invoices:[],recipes:[],sales:[],waste:[],orders:[],settings:{name:'FAST PROTEIN',wa:'',target:30,cur:'ج.م'}});
 let S=EMPTY(), db=null, docRef=null, saving=Promise.resolve();
 const fmt=(n,d=2)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});
 const money=n=>fmt(n)+' '+S.settings.cur;
@@ -595,7 +595,7 @@ $('#wipe-yes').onclick=()=>{const st=S.settings,L=S.license,A=S.auth,LS=S.lastSe
 $('#bk-copy').onclick=()=>{$('#bk').value=JSON.stringify(S);copy($('#bk').value,'تم نسخ النسخة الاحتياطية')};
 $('#bk-load').onclick=()=>{try{const d=JSON.parse($('#bk').value);if(!d.materials)throw 0;const L=S.license,A=S.auth,LS=S.lastSeen,nm=S.settings.name;S=Object.assign(EMPTY(),d,{license:L,auth:A,lastSeen:LS});S.settings.name=nm;save();toast('تم الاسترجاع')}catch(e){toast('النص غير صالح')}};
 $('#demo').onclick=()=>{
-  // Fast Protein: real purchase invoices (Nov 2026) + recipes. Assumptions are written in each invoice note.
+  // FAST PROTEIN: real purchase invoices (Nov 2026) + recipes. Assumptions are written in each invoice note.
   const D=[['chk','صدور دجاج طازجة','كجم',10],['pep','فلفل أسود','كجم',.2],['pap','بابريكا مدخنة','كجم',.2],['onp','بصل بودرة','كجم',.2],['cum','كمون','كجم',.2],['gap','ثوم بودرة','كجم',.2],['bay','ورق غار','كجم',0],['cin','قرفة أعواد','علبة',0],['saf','لون صفار زعفران','علبة',0],['col','ملون طعام (تكة)','كجم',0],['coal','فحم','كيس',0],
     ['pot','بطاطس','كجم',3],['mush','مشروم طازج','علبة',0],['lem','ليمون','حبة',20],['oni','بصل','حبة',5],['gar','ثوم طازج','كيس',0],['cream','كريمة طبخ','لتر',3],['riceb','أرز الديرة','كجم',5],['psp','بهارات بطاطس حار','كجم',0],['yog','زبادي يوناني بروتين','علبة',4],['veal','لحم عجل بالعظم','كجم',3],
     ['tray','علب وجبات','حبة',50],['bags','أكياس تغليف شفافة','ربطة',0],['cut','أطقم أدوات طعام','حبة',100],['mask','كمامات','كرتون',0],['foil','ورق ساندوتش ألمنيوم','حبة',100],['tort','تورتيلا','حبة',12],['ched','جبن شيدر','كجم',.5],['tikka','بهار تكة مسالا','كجم',.1],['msauce','صوص كريمة ومشروم','كجم',1],['wing','صوص أجنحة','لتر',0],['ricee','رز مصري','كجم',2],
@@ -633,7 +633,7 @@ $('#demo').onclick=()=>{
   // tikka dish: batch + per-portion tikka spice, garlic, cream
   recipes[3].items=[{mid:pid.Ptikka,qty:.15},{mid:id.tikka,qty:.004},{mid:id.gap,qty:.005},{mid:id.cream,qty:.07}];
   S={...S,materials:mats,invoices,preps,recipes,sales:[],waste:[],orders:[],settings:{...S.settings,cur:'ر.س',target:30}};
-  save();toast('تم تحميل بيانات Fast Protein');location.hash='#dash';
+  save();toast('تم تحميل بيانات FAST PROTEIN');location.hash='#dash';
 };
 
 /* ---------- license + login ---------- */
