@@ -136,9 +136,9 @@ body.locked header,body.locked main{visibility:hidden}
    <div class="card">
     <h2>استلام طلب من واتساب</h2>
     <p class="mut" style="margin-top:0">انسخ رسالة العميل من واتساب أعمال والصقها هنا، والنظام هيتعرف على الأصناف والكميات تلقائياً.</p>
-    <div class="row"><div><label for="o-name">اسم العميل</label><input id="o-name"></div><div><label for="o-phone">رقم الواتساب</label><input id="o-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div></div>
+    <div class="row"><div><label for="o-name">اسم العميل</label><input id="o-name"></div><div><label for="o-phone">رقم الواتساب</label><input id="o-phone" inputmode="tel" placeholder="05xxxxxxxx"></div></div>
     <label for="o-msg">نص الرسالة</label>
-    <textarea id="o-msg" placeholder="مثال: عايز 2 بول كينوا بالفراخ و 1 سموذي أخضر لو سمحت"></textarea>
+    <textarea id="o-msg" placeholder="مثال: أبي 2 دجاج مشوي وبوريتو دجاج واحد لو سمحت"></textarea>
     <div class="parsed" id="o-parsed"></div>
     <label for="o-addr">العنوان / ملاحظات</label><input id="o-addr">
     <div class="acts"><button id="o-save">إضافة الطلب</button><button class="sec" id="o-clear">مسح</button></div>
@@ -241,7 +241,7 @@ body.locked header,body.locked main{visibility:hidden}
    <div class="card">
     <h2>بيانات المطعم</h2>
     <label for="st-name">اسم المطعم <span class="mut">(من كود التفعيل)</span></label><input id="st-name" disabled><div class="alert" style="margin-top:12px" id="lic-info"></div>
-    <div class="row"><div><label for="st-wa">رقم واتساب أعمال (بالكود الدولي)</label><input id="st-wa" inputmode="tel" placeholder="2010xxxxxxxx"></div><div><label for="st-target">نسبة Food Cost المستهدفة %</label><input id="st-target" type="number" min="5" max="80"></div><div><label for="st-cur">العملة</label><input id="st-cur"></div></div>
+    <div class="row"><div><label for="st-wa">رقم واتساب أعمال (بالكود الدولي)</label><input id="st-wa" inputmode="tel" placeholder="9665xxxxxxxx"></div><div><label for="st-target">نسبة Food Cost المستهدفة %</label><input id="st-target" type="number" min="5" max="80"></div><div><label for="st-cur">العملة</label><input id="st-cur"></div></div>
     <div class="acts"><button id="st-save">حفظ</button><button class="sec" id="chg-pass">تغيير كلمة المرور</button></div>
    </div>
    <div class="card">
@@ -270,7 +270,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return today(d)};
-const EMPTY=()=>({license:null,auth:null,lastSeen:'',preps:[],materials:[],invoices:[],recipes:[],sales:[],waste:[],orders:[],settings:{name:'FAST PROTEIN',wa:'',target:30,cur:'ج.م'}});
+const EMPTY=()=>({license:null,auth:null,lastSeen:'',preps:[],materials:[],invoices:[],recipes:[],sales:[],waste:[],orders:[],settings:{name:'FAST PROTEIN',wa:'',target:30,cur:'ر.س'}});
 let S=EMPTY(), db=null, docRef=null, saving=Promise.resolve();
 const fmt=(n,d=2)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});
 const money=n=>fmt(n)+' '+S.settings.cur;
@@ -278,6 +278,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clea
 
 /* ---------- persistence ---------- */
 try{const l=localStorage.getItem('herp');if(l)S=Object.assign(EMPTY(),JSON.parse(l))}catch(e){}
+if(S.settings&&S.settings.cur==='ج.م')S.settings.cur='ر.س';
 function save(){
   try{localStorage.setItem('herp',JSON.stringify(S))}catch(e){}
   if(docRef){const json=JSON.stringify(S);saving=saving.then(()=>docRef.set({json,at:Date.now()})).then(()=>setSync('محفوظ على السحابة ✓')).catch(()=>setSync('محفوظ على هذا الجهاز فقط'))}
@@ -392,7 +393,7 @@ const chartRO=new ResizeObserver(drawChart);chartRO.observe(svgEl);
 
 /* ---------- WhatsApp orders ---------- */
 const AR={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9};
-const WORDNUM={'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'إثنين':2,'تلاتة':3,'ثلاثة':3,'تلات':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9,'عشرة':10};
+const WORDNUM={'ثنين':2,'ثلاث':3,'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'إثنين':2,'تلاتة':3,'ثلاثة':3,'تلات':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9,'عشرة':10};
 const norm=t=>String(t).replace(/[٠-٩]/g,c=>AR[c]).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').toLowerCase();
 function parseOrder(text){
   const t=norm(text), out=[];
@@ -425,7 +426,7 @@ $('#o-save').onclick=()=>{
   $('#o-clear').click();save();toast('تمت إضافة الطلب');
 };
 $('#o-clear').onclick=()=>{['#o-name','#o-phone','#o-msg','#o-addr'].forEach(s=>$(s).value='');parsed=[];$('#o-parsed').innerHTML=''};
-const waNum=p=>{let d=String(p||'').replace(/[٠-٩]/g,c=>AR[c]).replace(/\D/g,'');if(d.startsWith('0'))d='2'+d;return d};
+const waNum=p=>{let d=String(p||'').replace(/[٠-٩]/g,c=>AR[c]).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d};
 function orderText(o,kind){
   const lines=o.items.map(i=>`• ${i.qty} × ${R(i.rid)?.name||''} = ${fmt(i.price*i.qty)}`).join('\n'), tot=o.items.reduce((a,i)=>a+i.price*i.qty,0);
   return kind==='done'?`أهلاً ${o.name} 🌿\nطلبك رقم ${o.no} خرج للتوصيل.\nبالهنا والشفا!`:`أهلاً ${o.name} 🌿\nتم تأكيد طلبك رقم ${o.no} من ${S.settings.name}:\n${lines}\nالإجمالي: ${fmt(tot)} ${S.settings.cur}\nشكراً لاختيارك أكل صحي!`;
@@ -589,7 +590,7 @@ $('#s-table').addEventListener('click',e=>{const v=e.target.dataset.sdel;if(v){c
 
 /* ---------- settings ---------- */
 function renderSetup(){if(document.activeElement?.closest('#v-setup'))return;$('#st-name').value=S.settings.name;$('#st-wa').value=S.settings.wa;$('#st-target').value=S.settings.target;$('#st-cur').value=S.settings.cur}
-$('#st-save').onclick=()=>{S.settings={name:S.settings.name,wa:$('#st-wa').value.trim(),target:Math.min(80,Math.max(5,+$('#st-target').value||30)),cur:$('#st-cur').value.trim()||'ج.م'};save();toast('تم الحفظ')};
+$('#st-save').onclick=()=>{S.settings={name:S.settings.name,wa:$('#st-wa').value.trim(),target:Math.min(80,Math.max(5,+$('#st-target').value||30)),cur:$('#st-cur').value.trim()||'ر.س'};save();toast('تم الحفظ')};
 $('#wipe').onclick=()=>$('#wipe-confirm').hidden=false;
 $('#wipe-yes').onclick=()=>{const st=S.settings,L=S.license,A=S.auth,LS=S.lastSeen;S=EMPTY();Object.assign(S,{settings:st,license:L,auth:A,lastSeen:LS});$('#wipe-confirm').hidden=true;save();toast('تم المسح')};
 $('#bk-copy').onclick=()=>{$('#bk').value=JSON.stringify(S);copy($('#bk').value,'تم نسخ النسخة الاحتياطية')};
